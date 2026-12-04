@@ -7,7 +7,7 @@ def fl(x):
     except: return None
 skus={}
 canais={}
-FIL=["SSCO","NENO"]; CAN=["Trad+Pad","1-4 CKS","5-9 CKS","10+ CKS","C&C"]
+FIL=["SSCO","NENO"]; CAN=["10+ CKS","C&C"]  # decisao da DPA em 12/2026: so esses dois canais
 PORT={"IOGURTE":"iogurtes","QUEIJOS & SPREADS":"galbani"}
 for f in FIL:
   for c in CAN:
