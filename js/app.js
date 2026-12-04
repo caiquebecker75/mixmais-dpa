@@ -329,7 +329,7 @@
       [6600, `<i class="bc-ico">${A.ico("package")}</i><p class="bc-grande">A carga fixa<br><b>já embarcou</b></p><p class="bc-sub">os SKUs obrigatórios entram sozinhos</p>`, "rasante"],
       [9300, `<i class="bc-ico">${A.ico("crosshair")}</i><p class="bc-grande">Cada alvo é um<br><b>grupo de escolha</b></p><p class="bc-sub">trave no sonar a quantidade pedida</p>`, "trava"],
       [12000, `<span class="bc-tag">DICA VALIOSA DA MISSÃO</span><p class="bc-grande" style="font-size:5.2rem">O que é <b>Mix+ DPA</b>?</p><p class="bc-sub">itens de maior incremento, seguindo a ordem</p>
-        <ol class="dica-ordem cine"><li><b>1º</b>${A.ico("medal")}<span>Maior margem</span></li><li><b>2º</b>${A.ico("trending-up")}<span>Maior venda</span></li><li><b>3º</b>${A.ico("zap")}<span>Inovação</span></li></ol>`, "rasante"],
+        <ol class="dica-ordem filme"><li><b>1º</b>${A.ico("medal")}<span>Maior margem</span></li><li><b>2º</b>${A.ico("trending-up")}<span>Maior venda</span></li><li><b>3º</b>${A.ico("zap")}<span>Inovação</span></li></ol>`, "rasante"],
       [20600, `<i class="bc-ico" style="background:var(--laranja)">${A.ico("timer")}</i><p class="bc-grande lar">O tempo<br><b>não para</b></p><p class="bc-sub">precisão vale 80% · velocidade vale 20%</p>`, "tique"]
     ];
     bT.forEach(clearTimeout); bT = [];

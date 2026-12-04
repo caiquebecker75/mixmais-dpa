@@ -796,8 +796,8 @@ body[data-tela="t-espera"] .barra-topo, body[data-tela="t-jogo"] .barra-topo, bo
 .dica-ordem.grande li i { font-size: 1.8rem; }
 .dica-ordem.grande li span { font-size: 1.5rem; }
 @keyframes dicaItem { from { opacity: 0; transform: translateY(1.2rem) scale(.9); } to { opacity: 1; transform: none; } }
-.dica-ordem.cine { width: min(92%, 56rem); margin-top: 1.6rem; gap: 1rem; }
-.dica-ordem.cine li { flex-direction: column; padding: 1rem .6rem; background: rgba(3, 22, 52, .7); animation: dicaItem .5s cubic-bezier(.2, 1.5, .4, 1) backwards; }
-.dica-ordem.cine li:nth-child(1) { animation-delay: .6s; } .dica-ordem.cine li:nth-child(2) { animation-delay: 1.4s; } .dica-ordem.cine li:nth-child(3) { animation-delay: 2.2s; }
-.dica-ordem.cine li b { font-size: 3.4rem; } .dica-ordem.cine li svg { width: 2rem; height: 2rem; } .dica-ordem.cine li span { font-size: 1.7rem; }
+.dica-ordem.filme { width: min(92%, 56rem); margin-top: 1.6rem; gap: 1rem; }
+.dica-ordem.filme li { flex-direction: column; padding: 1rem .6rem; background: rgba(3, 22, 52, .7); animation: dicaItem .5s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+.dica-ordem.filme li:nth-child(1) { animation-delay: .6s; } .dica-ordem.filme li:nth-child(2) { animation-delay: 1.4s; } .dica-ordem.filme li:nth-child(3) { animation-delay: 2.2s; }
+.dica-ordem.filme li b { font-size: 3.4rem; } .dica-ordem.filme li svg { width: 2rem; height: 2rem; } .dica-ordem.filme li span { font-size: 1.7rem; }
 @media (max-width: 640px) and (max-aspect-ratio: 1/1) { .dica-caixa h2 { font-size: 2.4rem; } .dica-ordem.grande li b { font-size: 2rem; } .dica-ordem.grande li span { font-size: 1.05rem; } }
