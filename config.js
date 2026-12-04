@@ -31,10 +31,12 @@ window.MIX_CONFIG = {
   zonaPremio: 5,
   premio: "",
 
-  /* Peso de cada criterio na nota de cada alvo (somam 1).
-     venda  = importancia de sell-in DPA do SKU no canal (coluna IMPORTANCIA DPA da base)
-     margem = posicao da margem real do SKU no canal (coluna Margem R$ da base) */
-  pesos: { venda: 0.7, margem: 0.3 },
+  /* Peso de cada criterio na nota de cada alvo (somam 1), na ordem da dica Mix+ DPA:
+     1o maior margem, 2o maior venda, 3o inovacao.
+     margem   = margem real do SKU (coluna Margem R$ da base), comparada dentro do alvo
+     venda    = importancia de sell-in DPA do SKU (coluna IMPORTANCIA DPA), comparada dentro do alvo
+     inovacao = SKU marcado como INOVACAO na planilha */
+  pesos: { margem: 0.70, venda: 0.20, inovacao: 0.10 },
 
   /* SKU fora do sortimento recomendado vale esta fracao do que valeria */
   fatorForaDoSortimento: 0.5,

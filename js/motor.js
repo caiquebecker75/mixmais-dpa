@@ -47,19 +47,24 @@
     });
   }
 
-  /* Valor de um SKU dentro do alvo, de 0 a 1.
-     Recomendado (dentro do grupo de escolha): venda relativa ao mais vendido do grupo + margem.
-     Fora do sortimento: sempre vale menos que o recomendado mais fraco, por mais que venda. */
+  /* Valor de um SKU dentro do alvo, de 0 a 1, na ordem da dica Mix+ DPA:
+     1o maior margem, 2o maior venda, 3o inovacao (pesos em config.js).
+     Margem e venda sao comparadas entre os SKUs recomendados do proprio alvo:
+     a maior vale 1, a menor vale 0 (margem) e a venda e proporcional a maior.
+     Fora do sortimento: sempre vale menos que o recomendado mais fraco. */
   function valores(alvo) {
+    const P = CFG.pesos;
     const dentro = alvo.o.filter(o => !o.f), fora = alvo.o.filter(o => o.f);
     const base = dentro.length ? dentro : alvo.o;
+    const rs = base.map(o => o.r), rMin = Math.min(...rs), rMax = Math.max(...rs);
     const maxI = Math.max(...base.map(o => o.i), 0.0001), maxTodos = Math.max(...alvo.o.map(o => o.i), 0.0001);
+    const margem = r => rMax - rMin > 1e-9 ? Math.max(0, Math.min(1, (r - rMin) / (rMax - rMin))) : 1;
+    const nota = (o, maxV) => P.margem * margem(o.r) + P.venda * Math.min(1, o.i / maxV) + (P.inovacao || 0) * (o.n ? 1 : 0);
     const out = {};
-    base.forEach(o => { out[o.e] = CFG.pesos.venda * Math.min(1, o.i / maxI) + CFG.pesos.margem * o.r; });
+    base.forEach(o => { out[o.e] = nota(o, maxI); });
     const piso = Math.min(...base.map(o => out[o.e]));
     if (dentro.length) fora.forEach(o => {
-      const proprio = CFG.pesos.venda * (o.i / maxTodos) + CFG.pesos.margem * o.r;
-      out[o.e] = piso * CFG.fatorForaDoSortimento * Math.min(1, proprio);
+      out[o.e] = piso * CFG.fatorForaDoSortimento * Math.min(1, nota(o, maxTodos));
     });
     return out;
   }

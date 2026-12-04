@@ -9,6 +9,14 @@ skus={}
 canais={}
 FIL=["SSCO","NENO"]; CAN=["10+ CKS","C&C"]  # decisao da DPA em 12/2026: so esses dois canais
 PORT={"IOGURTE":"iogurtes","QUEIJOS & SPREADS":"galbani"}
+# Ajustes pedidos pelo time da DPA em 04/12/2026 (SKU da planilha -> SKU que deve aparecer).
+# Se o SKU novo ja estiver no mesmo canal, o antigo simplesmente sai (sem duplicar).
+TROCAS={
+  "7891000103913":"7891000103937",  # Chambinho Petit Morango 480g -> Petit Morango 320g
+  "7898755200713":"7898755200683",  # Molico Polpa Ameixa Bandeja 540g -> Molico Polpa Morango Bandeja 540g
+  "7891000360620":"7891000360583",  # Grego Frutas Vermelhas 360g -> Grego Tradicional 360g
+  "7891000332269":"7898755200218",  # Molico Probiotico Baunilha 170g -> Molico Probiotico Ameixa 170g
+}
 for f in FIL:
   for c in CAN:
     blk={}
@@ -22,6 +30,15 @@ for f in FIL:
           if e in seen: continue
           seen.add(e); s2.append(r)
       sel=s2
+      presentes={str(r['EAN']).strip() for r in sel}
+      s3=[]
+      for r in sel:
+          e=str(r['EAN']).strip()
+          if e in TROCAS:
+              if TROCAS[e] in presentes: continue
+              r=dict(r); r['EAN']=TROCAS[e]; presentes.add(TROCAS[e])
+          s3.append(r)
+      sel=s3
       mgs=sorted(fl(r['Margem (R$)']) for r in sel if fl(r['Margem (R$)']) is not None)
       def mr(r):
           m=fl(r['Margem (R$)'])
@@ -34,6 +51,7 @@ for f in FIL:
               skus[e]={"n":N.get(e,r['ITEM']),"m":r['MARCA'].title().replace("Neos","Grego").replace("Nestlé","Nestlé"),"s":str(r['SEGMENTO']).title(),"img":os.path.exists(f"{IMG}/{e}.webp")}
           d={"e":e,"i":round((fl(r['IMPORTÂNCIA DPA (categoria)']) or 0)*100,3),"r":mr(r)}
           if fora: d["f"]=1
+          if r['STATUS / OBSERVAÇÃO']=='INOVAÇÃO': d["n"]=1   # inovacao: 3o criterio da dica Mix+ DPA
           return d
       fixos=[];grupos=collections.OrderedDict();fora=[]
       for r in sel:
