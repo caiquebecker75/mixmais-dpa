@@ -16,9 +16,6 @@
     { id: "NENO", nome: "Norte e Nordeste", curto: "NENO" }
   ];
   const CANAIS = [
-    { id: "Trad+Pad", nome: "Tradicional e Padaria", curto: "Tradicional", icone: 1 },
-    { id: "1-4 CKS", nome: "Autosserviço 1 a 4 checkouts", curto: "1 a 4 checkouts", icone: 2 },
-    { id: "5-9 CKS", nome: "Autosserviço 5 a 9 checkouts", curto: "5 a 9 checkouts", icone: 3 },
     { id: "10+ CKS", nome: "Autosserviço 10+ checkouts", curto: "10+ checkouts", icone: 4 },
     { id: "C&C", nome: "Cash & Carry", curto: "Cash & Carry", icone: 5 }
   ];

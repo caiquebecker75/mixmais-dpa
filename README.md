@@ -30,7 +30,7 @@ Só junta os totens com o Firebase ligado; em modo local mostra apenas as partid
 
 1. **Espera**: vinheta em loop, botão "Toque para decolar" e Top 5 ao vivo.
 2. **Ficha do piloto**: nome, e-mail, celular, empresa, função, codinome e aceite LGPD, com a credencial de voo ao lado.
-3. **Zona de operação**: mapa do Brasil. O piloto toca na regional (SSCO ou NENO) e escolhe o canal (ou sorteia); os alvos aparecem no mapa.
+3. **Zona de operação**: mapa do Brasil. O piloto toca na regional (SSCO ou NENO) e escolhe o canal (ou sorteia); os alvos aparecem no mapa. Só dois canais no jogo, por decisão da DPA: **Autosserviço 10+ checkouts** e **Cash & Carry**.
 4. **Briefing** cinematográfico (pulável), decolagem em vídeo e contagem regressiva.
 5. **Missão 1 · Iogurtes** e **Missão 2 · Galbani (queijos e spreads)**:
    - a carga fixa (itens FIXOS do canal) embarca sozinha;

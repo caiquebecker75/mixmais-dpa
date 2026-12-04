@@ -105,7 +105,7 @@
     const nomes = ["Ana Souza", "Bruno Lima", "Carla Dias", "Diego Rocha", "Elisa Prado", "Fábio Nunes", "Gabi Torres", "Hugo Melo", "Iara Costa", "João Pires", "Karla Reis", "Lucas Brito"];
     let lista = [];
     const novo = (i, min) => {
-      const c = M.CANAIS[i % 5], f = M.FILIAIS[i % 2];
+      const c = M.CANAIS[i % M.CANAIS.length], f = M.FILIAIS[i % 2];
       return { id: "demo" + i, nome: nomes[i % nomes.length], codinome: M.CODINOMES[i % M.CODINOMES.length], filial: f.id, canal: c.id, canalNome: c.nome,
         pontuacao: Math.round(4200 + Math.random() * 5200), alvosPerfeitos: Math.round(4 + Math.random() * 12), status: "concluido",
         atualizadoEm: new Date(Date.now() - min * 60000).toISOString() };
