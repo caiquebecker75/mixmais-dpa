@@ -328,8 +328,9 @@
       [3400, `<div class="bc-numeros"><div><b data-n="${r.alvos}">0</b><span>ALVOS</span></div><div><b data-n="${r.escolhas}">0</b><span>SKUs PARA TRAVAR</span></div><div><b data-n="${r.fixos}">0</b><span>NA CARGA FIXA</span></div></div>`, "alerta"],
       [6600, `<i class="bc-ico">${A.ico("package")}</i><p class="bc-grande">A carga fixa<br><b>já embarcou</b></p><p class="bc-sub">os SKUs obrigatórios entram sozinhos</p>`, "rasante"],
       [9300, `<i class="bc-ico">${A.ico("crosshair")}</i><p class="bc-grande">Cada alvo é um<br><b>grupo de escolha</b></p><p class="bc-sub">trave no sonar a quantidade pedida</p>`, "trava"],
-      [12000, `<i class="bc-ico">${A.ico("trending-up")}</i><p class="bc-grande">Pense em<br><b>incremento</b></p><p class="bc-sub">o que mais vende e mais rende para a loja</p>`, "rasante"],
-      [15400, `<i class="bc-ico" style="background:var(--laranja)">${A.ico("timer")}</i><p class="bc-grande lar">O tempo<br><b>não para</b></p><p class="bc-sub">precisão vale 80% · velocidade vale 20%</p>`, "tique"]
+      [12000, `<span class="bc-tag">DICA VALIOSA DA MISSÃO</span><p class="bc-grande" style="font-size:5.2rem">O que é <b>Mix+ DPA</b>?</p><p class="bc-sub">itens de maior incremento, seguindo a ordem</p>
+        <ol class="dica-ordem cine"><li><b>1º</b>${A.ico("medal")}<span>Maior margem</span></li><li><b>2º</b>${A.ico("trending-up")}<span>Maior venda</span></li><li><b>3º</b>${A.ico("zap")}<span>Inovação</span></li></ol>`, "rasante"],
+      [20600, `<i class="bc-ico" style="background:var(--laranja)">${A.ico("timer")}</i><p class="bc-grande lar">O tempo<br><b>não para</b></p><p class="bc-sub">precisão vale 80% · velocidade vale 20%</p>`, "tique"]
     ];
     bT.forEach(clearTimeout); bT = [];
     cenas.forEach(([ms, html, som]) => bT.push(setTimeout(() => {
@@ -337,7 +338,8 @@
       if (SOM[som]) SOM[som]();
       cena.querySelectorAll("[data-n]").forEach((el, i) => setTimeout(() => contar(0, +el.dataset.n, el, 900), i * 300));
     }, ms)));
-    bT.push(setTimeout(fimCinemaBriefing, 18200));
+    bT.push(setTimeout(() => VOZ.falar("dica"), 12300));
+    bT.push(setTimeout(fimCinemaBriefing, 23400));
   }
   $("#bcine-pular").addEventListener("click", () => { SOM.clique(); fimCinemaBriefing(); });
 
@@ -359,8 +361,16 @@
     box.classList.remove("on");
   }
 
-  $("#b-iniciar").addEventListener("click", async () => {
+  $("#b-iniciar").addEventListener("click", () => {
     fimCinemaBriefing();
+    SOM.alerta();
+    const d = $("#dica-tela");
+    d.classList.remove("on"); void d.offsetWidth; d.classList.add("on");
+    VOZ.falar("dica");
+  });
+  $("#b-dica-ok").addEventListener("click", async () => {
+    $("#dica-tela").classList.remove("on");
+    SOM.clique();
     E.mi = 0; E.res = {}; E.pontos = 0; E.sequencia = 0; E.acumulado = 0; E.rodando = false; E.registroFinal = null; E.avisouComb = false;
     $("#h-piloto").textContent = E.codinome;
     $("#h-pontos").textContent = "0"; $("#h-seq").textContent = "0";
@@ -760,7 +770,7 @@
     pausar(); fimCinemaBriefing();
     E.piloto = null; E.registroFinal = null; E.canal = null; E.filial = null;
     $("#ocioso").hidden = true;
-    ["#contagem", "#embarque", "#cine"].forEach(s => $(s).classList.remove("on"));
+    ["#contagem", "#embarque", "#cine", "#dica-tela"].forEach(s => $(s).classList.remove("on"));
     irPara("t-espera");
     MUSICA.tocar("heroica");
     /* no modo local o ranking nao chega sozinho: rele ao voltar */

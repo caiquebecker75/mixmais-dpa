@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Saira:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/jogo.css?v=20261204a">
+<link rel="stylesheet" href="css/jogo.css?v=20261204b">
 </head>
 <body class="cena-ceu">
 
@@ -188,7 +188,12 @@
       <ol class="brief-regras">
         <li><i data-ico="package"></i><div><h3>A carga fixa já embarcou</h3><p>Os SKUs obrigatórios do canal entram sozinhos. Você não mexe neles.</p></div></li>
         <li><i data-ico="crosshair"></i><div><h3>Cada alvo é um grupo de escolha</h3><p>Trave no sonar a quantidade pedida. Alguns contatos são SKUs fora do sortimento.</p></div></li>
-        <li class="destaque"><i data-ico="trending-up"></i><div><h3>Pense em incremento</h3><p>Escolha o que mais vende e mais rende para a loja, como se tudo estivesse disponível.</p></div></li>
+        <li class="destaque dica-card"><i data-ico="star"></i><div><h3>Dica valiosa da missão</h3><p><b>O que é Mix+ DPA?</b> Itens de maior incremento, seguindo a ordem:</p>
+        <ol class="dica-ordem">
+          <li><b>1º</b><i data-ico="medal"></i><span>Maior margem</span></li>
+          <li><b>2º</b><i data-ico="trending-up"></i><span>Maior venda</span></li>
+          <li><b>3º</b><i data-ico="zap"></i><span>Inovação</span></li>
+        </ol></div></li>
         <li><i data-ico="timer"></i><div><h3>O anel do tempo não para</h3><p>Quanto mais anel sobrar no fim, maior o bônus de velocidade.</p></div></li>
       </ol>
     </div>
@@ -319,6 +324,21 @@
   <span class="vin-pular">toque para pular</span>
 </div>
 
+<!-- Dica valiosa da missao: aparece ao tocar em Decolar -->
+<div class="dica-tela" id="dica-tela" aria-hidden="true">
+  <div class="dica-caixa painel">
+    <span class="dica-tag"><i data-ico="star"></i>Dica valiosa da missão</span>
+    <h2>O que é <em>Mix<b>+</b> DPA</em>?</h2>
+    <p class="dica-sub">Itens de maior incremento, seguindo a ordem:</p>
+    <ol class="dica-ordem grande">
+          <li><b>1º</b><i data-ico="medal"></i><span>Maior margem</span></li>
+          <li><b>2º</b><i data-ico="trending-up"></i><span>Maior venda</span></li>
+          <li><b>3º</b><i data-ico="zap"></i><span>Inovação</span></li>
+        </ol>
+    <button type="button" class="btn-pri grande pulsa" id="b-dica-ok"><i data-ico="plane"></i><span>Entendido, decolar</span></button>
+  </div>
+</div>
+
 <!-- Contagem regressiva -->
 <div class="contagem" id="contagem" aria-hidden="true"><b id="contagem-n">3</b><span id="contagem-t">PREPARAR</span></div>
 
@@ -337,18 +357,18 @@
 <div class="aviso" id="aviso" role="status"></div>
 <div class="transicao" id="transicao" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<script src="config.js?v=20261204a"></script>
-<script src="js/base.js?v=20261204a"></script>
-<script src="js/mapa.js?v=20261204a"></script>
-<script src="js/store.js?v=20261204a"></script>
-<script src="js/motor.js?v=20261204a"></script>
-<script src="js/som.js?v=20261204a"></script>
-<script src="js/arte.js?v=20261204a"></script>
+<script src="config.js?v=20261204b"></script>
+<script src="js/base.js?v=20261204b"></script>
+<script src="js/mapa.js?v=20261204b"></script>
+<script src="js/store.js?v=20261204b"></script>
+<script src="js/motor.js?v=20261204b"></script>
+<script src="js/som.js?v=20261204b"></script>
+<script src="js/arte.js?v=20261204b"></script>
 <script src="js/vendor/confetti.min.js"></script>
-<script src="js/musica.js?v=20261204a"></script>
-<script src="js/voz.js?v=20261204a"></script>
-<script src="js/sonar.js?v=20261204a"></script>
-<script src="js/cine.js?v=20261204a"></script>
-<script src="js/app.js?v=20261204a"></script>
+<script src="js/musica.js?v=20261204b"></script>
+<script src="js/voz.js?v=20261204b"></script>
+<script src="js/sonar.js?v=20261204b"></script>
+<script src="js/cine.js?v=20261204b"></script>
+<script src="js/app.js?v=20261204b"></script>
 </body>
 </html>

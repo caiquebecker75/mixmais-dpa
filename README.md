@@ -46,9 +46,12 @@ Sem toque por 90 s no meio do jogo, aparece o alerta e o totem volta para a espe
 
 - Missão Iogurtes: 6.000 · Missão Galbani: 2.000 · Velocidade: 2.000 (ajustável em `config.js`).
 - Dentro de cada missão, o alvo vale proporcional à quantidade de SKUs que pede.
-- Nota de cada SKU, em porcentagem (como combinado na reunião de 23/11):
-  `70% × importância DPA (sell-in) relativa ao melhor do alvo + 30% × posição da margem real no canal`.
-  A venda é relativa ao mais vendido do grupo de escolha. SKU fora do sortimento vale sempre menos que metade do recomendado mais fraco do alvo, por mais que venda, então nunca entra no gabarito.
+- **Dica valiosa da missão** (pedido do time da DPA, 04/12/2026), mostrada no briefing, no filme do briefing, numa tela ao tocar em Decolar e na voz da torre:
+  "O que é Mix+ DPA? Itens de maior incremento, seguindo a ordem: 1º maior margem, 2º maior venda, 3º inovação."
+- A nota de cada SKU segue essa ordem (`pesos` em `config.js`): `70% margem + 20% venda + 10% inovação`, comparando os SKUs recomendados do próprio alvo
+  (a maior margem vale 1 e a menor 0; a venda é proporcional à maior; inovação = SKU marcado INOVAÇÃO na planilha).
+  Com esses pesos, em todos os 74 alvos o gabarito é "os de maior margem", com a venda só desempatando.
+  SKU fora do sortimento vale sempre menos que metade do recomendado mais fraco do alvo, então nunca entra no gabarito.
 - Nota do alvo: metade pela qualidade do conjunto escolhido (normalizada entre o pior e o melhor conjunto possível) e metade pela fração de SKUs certos. Acertou todos: 100%.
 - Velocidade: bônus cheio até metade do tempo de referência (9 s por alvo + 2 s por SKU), zero em 2,5 vezes.
 - Ranking: pontos e, no empate, menor tempo. Top 5 = zona de premiação (`zonaPremio` e `premio` em `config.js`).
@@ -58,10 +61,12 @@ Sem toque por 90 s no meio do jogo, aparece o alerta e o totem volta para a espe
 - `js/base.js` é gerado da planilha **16112026_SORTIMENTO MÍNIMO - 2026-2027 VF**, aba BASE, com `ferramentas/build.py` (nomes curtos em `ferramentas/nomes.py`).
 - Imagens: `assets/sku/<EAN>.webp`, convertidas dos TIF "IMAGENS COM EANS" enviados pela DPA (INCUBES).
 
+Ajustes de produto pedidos pelo time da DPA (04/12/2026), aplicados em `ferramentas/build.py` (tabela `TROCAS`):
+Chambinho Petit Morango 480g sai (o 320g já é fixo); Molico Polpa Bandeja 540g passa a ser a de morango; Grego Frutas Vermelhas 360g sai (o Tradicional 360g já estava no grupo); Molico Probiótico 170g Baunilha sai (o de Ameixa já estava no grupo).
+
 Pontos para validar com a Dani:
 - grupos com regra estranha na planilha (ex.: "NINHO 170GR" com um item FIXO e outro OU no 10+ NENO; "1+1" sem quantidade no C&C NENO, tratado como 1);
 - INOVAÇÃO sem grupo foi tratada como carga fixa;
-- 1 SKU ainda sem imagem: Molico Polpa Ameixa Bandeja 540g (7898755200713).
 
 ## Ranking entre totens (Firebase)
 

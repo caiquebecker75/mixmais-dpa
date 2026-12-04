@@ -15,7 +15,8 @@ fala() {
 fala bemvindo   "Torre de controle para piloto. Bem-vindo ao Esquadrão Acelera mais dê pê á."
 fala ficha      "Identifique-se, piloto."
 fala missao     "Escolha sua zona de operação."
-fala briefing   "Atenção ao briefing. Pense em incremento: o que mais vende, e mais rende, para a loja."
+fala briefing   "Atenção ao briefing, piloto."
+fala dica       "Dica valiosa da missão. Mix mais dê pê á são os itens de maior incremento. Primeiro, maior margem. Segundo, maior venda. Terceiro, inovação." 1.0
 fala tres       "Três!"
 fala dois       "Dois!"
 fala um         "Um!"

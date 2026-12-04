@@ -5,7 +5,7 @@
    abaixa enquanto a torre fala. Sem arquivos, o jogo segue sem voz.
    ========================================================================== */
 (function () {
-  const FALAS = ["bemvindo", "ficha", "missao", "briefing", "tres", "dois", "um", "decolar", "missao1", "missao2", "carga",
+  const FALAS = ["bemvindo", "ficha", "missao", "briefing", "dica", "tres", "dois", "um", "decolar", "missao1", "missao2", "carga",
     "perfeito", "bom", "raspao", "erro", "sequencia", "reserva", "cumprida", "pouso", "zona", "ocioso"];
   const buffers = {};
   let carregando = null, atual = null;
