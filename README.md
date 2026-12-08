@@ -62,7 +62,9 @@ Sem toque por 90 s no meio do jogo, aparece o alerta e o totem volta para a espe
 - Imagens: `assets/sku/<EAN>.webp`, convertidas dos TIF "IMAGENS COM EANS" enviados pela DPA (INCUBES).
 
 Ajustes de produto pedidos pelo time da DPA (04/12/2026), aplicados em `ferramentas/build.py` (tabela `TROCAS`):
-Chambinho Petit Morango 480g sai (o 320g já é fixo); Molico Polpa Bandeja 540g passa a ser a de morango; Grego Frutas Vermelhas 360g sai (o Tradicional 360g já estava no grupo); Molico Probiótico 170g Baunilha sai (o de Ameixa já estava no grupo).
+Chambinho Petit Morango 480g sai (o 320g já é fixo); Molico Polpa Bandeja 540g passa a ser a de morango; Grego Frutas Vermelhas 360g sai (o Tradicional 360g já estava no grupo); Molico Probiótico 170g Baunilha chegou a sair, mas voltou em 08/12 a pedido da DPA.
+
+Gabarito da DPA (08/12/2026, apresentação "Ajustes - jogo app"): em 32 dos 74 alvos a resposta certa foi definida pelo time da DPA, por regional e canal, e está em `js/gabarito.js`. Nesses alvos vale exatamente a lista da DPA; nos outros 42 vale a regra da dica (margem, venda, inovação). Na mesma revisão o Molico Probiótico Baunilha 170g voltou ao grupo Molico 170g.
 
 Pontos para validar com a Dani:
 - grupos com regra estranha na planilha (ex.: "NINHO 170GR" com um item FIXO e outro OU no 10+ NENO; "1+1" sem quantidade no C&C NENO, tratado como 1);

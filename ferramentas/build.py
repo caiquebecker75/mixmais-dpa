@@ -15,8 +15,9 @@ TROCAS={
   "7891000103913":"7891000103937",  # Chambinho Petit Morango 480g -> Petit Morango 320g
   "7898755200713":"7898755200683",  # Molico Polpa Ameixa Bandeja 540g -> Molico Polpa Morango Bandeja 540g
   "7891000360620":"7891000360583",  # Grego Frutas Vermelhas 360g -> Grego Tradicional 360g
-  "7891000332269":"7898755200218",  # Molico Probiotico Baunilha 170g -> Molico Probiotico Ameixa 170g
 }
+# 08/12/2026: a DPA pediu o Molico Probiotico Baunilha 170g de volta no grupo Molico 170g
+# (no lugar da isca que tinha entrado), entao a troca Baunilha -> Ameixa foi desfeita.
 for f in FIL:
   for c in CAN:
     blk={}

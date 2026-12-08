@@ -42,7 +42,10 @@
       const d = blk[m.id];
       return Object.assign({}, m, {
         fixos: d.fixos,
-        alvos: d.alvos.map((a, i) => ({ id: m.id + "-" + i, g: a.g, q: a.q, o: embaralhar(a.o) }))
+        alvos: d.alvos.map((a, i) => {
+          const gab = ((window.GABARITO || {})[filial + "|" + canal] || {})[a.g];
+          return { id: m.id + "-" + i, g: a.g, q: a.q, o: embaralhar(a.o), gab: gab && gab.length === a.q ? gab : null };
+        })
       });
     });
   }
@@ -66,6 +69,8 @@
     if (dentro.length) fora.forEach(o => {
       out[o.e] = piso * CFG.fatorForaDoSortimento * Math.min(1, nota(o, maxTodos));
     });
+    /* gabarito definido pela DPA (js/gabarito.js): esses SKUs ficam acima de todos os outros */
+    if (alvo.gab) alvo.o.forEach(o => { out[o.e] = alvo.gab.includes(o.e) ? 2 + out[o.e] : out[o.e] * 0.5; });
     return out;
   }
 
