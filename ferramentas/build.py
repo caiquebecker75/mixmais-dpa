@@ -14,7 +14,20 @@ PORT={"IOGURTE":"iogurtes","QUEIJOS & SPREADS":"galbani"}
 TROCAS={
   "7891000103913":"7891000103937",  # Chambinho Petit Morango 480g -> Petit Morango 320g
   "7898755200713":"7898755200683",  # Molico Polpa Ameixa Bandeja 540g -> Molico Polpa Morango Bandeja 540g
-  "7891000360620":"7891000360583",  # Grego Frutas Vermelhas 360g -> Grego Tradicional 360g
+}
+# Trocas que valem so em uma regional|canal (09/12/2026, "Ajustes 2 - compilado" da DPA).
+# O Grego Frutas Vermelhas 360g volta no 10+ no lugar de outro sabor; no Cash continua trocado pelo Tradicional.
+TROCAS_CANAL={
+  "NENO|10+ CKS":{"7891000360583":"7891000360620"},   # Grego Tradicional 360g -> Grego Frutas Vermelhas 360g
+  "SSCO|10+ CKS":{"7891000241615":"7891000360620"},   # Grego Light Morango 360g -> Grego Frutas Vermelhas 360g
+  "NENO|C&C":{"7891000360620":"7891000360583"},       # Grego Frutas Vermelhas 360g -> Grego Tradicional 360g
+  "SSCO|C&C":{"7891000360620":"7891000360583"},
+}
+# Fora da carga fixa (09/12/2026): a DPA confirmou que nao sao obrigatorios.
+# Bandejas de Natural e todo SKU de INOVACAO sem grupo de escolha (Molico bandeja, Mussarela Zero Lactose, Colonial).
+FORA_DA_CARGA={
+  "7891000378175",  # Nestle Iogurte Natural 340g (bandeja integral)
+  "7898755200195",  # Nestle Natural Desnatado 320g (bandeja desnatado)
 }
 # 08/12/2026: a DPA pediu o Molico Probiotico Baunilha 170g de volta no grupo Molico 170g
 # (no lugar da isca que tinha entrado), entao a troca Baunilha -> Ameixa foi desfeita.
@@ -33,11 +46,12 @@ for f in FIL:
       sel=s2
       presentes={str(r['EAN']).strip() for r in sel}
       s3=[]
+      trocas=dict(TROCAS); trocas.update(TROCAS_CANAL.get(f+"|"+c,{}))
       for r in sel:
           e=str(r['EAN']).strip()
-          if e in TROCAS:
-              if TROCAS[e] in presentes: continue
-              r=dict(r); r['EAN']=TROCAS[e]; presentes.add(TROCAS[e])
+          if e in trocas:
+              if trocas[e] in presentes: continue
+              r=dict(r); r['EAN']=trocas[e]; presentes.add(trocas[e])
           s3.append(r)
       sel=s3
       mgs=sorted(fl(r['Margem (R$)']) for r in sel if fl(r['Margem (R$)']) is not None)
@@ -59,6 +73,7 @@ for f in FIL:
           st=r['STATUS / OBSERVAÇÃO']; g=r['GRUPO DE ESCOLHA']
           if not r['NO SORTIMENTO (1/0)']: fora.append(r); continue
           if g: grupos.setdefault(g,{"q":int(r['ESCOLHER (qtd)'] or 1),"rows":[]})["rows"].append(r)
+          elif str(r['EAN']).strip() in FORA_DA_CARGA or st=='INOVAÇÃO': continue
           else: fixos.append(r)
       usados=set()
       alvos=[]

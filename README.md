@@ -64,7 +64,12 @@ Sem toque por 90 s no meio do jogo, aparece o alerta e o totem volta para a espe
 Ajustes de produto pedidos pelo time da DPA (04/12/2026), aplicados em `ferramentas/build.py` (tabela `TROCAS`):
 Chambinho Petit Morango 480g sai (o 320g já é fixo); Molico Polpa Bandeja 540g passa a ser a de morango; Grego Frutas Vermelhas 360g sai (o Tradicional 360g já estava no grupo); Molico Probiótico 170g Baunilha chegou a sair, mas voltou em 08/12 a pedido da DPA.
 
-Gabarito da DPA (08/12/2026, apresentação "Ajustes - jogo app"): em 32 dos 74 alvos a resposta certa foi definida pelo time da DPA, por regional e canal, e está em `js/gabarito.js`. Nesses alvos vale exatamente a lista da DPA; nos outros 42 vale a regra da dica (margem, venda, inovação). Na mesma revisão o Molico Probiótico Baunilha 170g voltou ao grupo Molico 170g.
+Gabarito da DPA (08/12/2026, apresentação "Ajustes - jogo app"): em 32 dos 74 alvos (35 desde 09/12) a resposta certa foi definida pelo time da DPA, por regional e canal, e está em `js/gabarito.js`. Nesses alvos vale exatamente a lista da DPA; nos outros 42 vale a regra da dica (margem, venda, inovação). Na mesma revisão o Molico Probiótico Baunilha 170g voltou ao grupo Molico 170g.
+
+Ajustes 2 da DPA (09/12/2026, "Ajustes 2 - compilado"):
+- Carga fixa corrigida: Iogurtes 10+ 28 → 25 e Cash 20 → 18; Galbani 10+ 15 → 13 e Cash 12 → 11. Saíram as bandejas de Natural (340g e Desnatado 320g) e todo SKU de INOVAÇÃO sem grupo de escolha (Molico bandeja, Mussarela Zero Lactose, Colonial), que não são obrigatórios (`FORA_DA_CARGA` em `ferramentas/build.py`).
+- Grego 360g no 10+: no NENO o Tradicional 360g dá lugar ao Frutas Vermelhas 360g; no SSCO o Light Morango 360g dá lugar ao Frutas Vermelhas 360g (`TROCAS_CANAL`).
+- Gabarito: mais 3 alvos (NENO 10+ Grego 360g, NENO Cash Grego Unitário, SSCO 10+ Petit) e o SSCO 10+ Grego 360g atualizado. Agora são 35 alvos com gabarito da DPA.
 
 Pontos para validar com a Dani:
 - grupos com regra estranha na planilha (ex.: "NINHO 170GR" com um item FIXO e outro OU no 10+ NENO; "1+1" sem quantidade no C&C NENO, tratado como 1);
