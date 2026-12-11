@@ -71,6 +71,8 @@ Ajustes 2 da DPA (09/12/2026, "Ajustes 2 - compilado"):
 - Grego 360g no 10+: no NENO o Tradicional 360g dá lugar ao Frutas Vermelhas 360g; no SSCO o Light Morango 360g dá lugar ao Frutas Vermelhas 360g (`TROCAS_CANAL`).
 - Gabarito: mais 3 alvos (NENO 10+ Grego 360g, NENO Cash Grego Unitário, SSCO 10+ Petit) e o SSCO 10+ Grego 360g atualizado. Agora são 35 alvos com gabarito da DPA.
 
+Molico Bandeja delistado (11/12/2026): as bandejas Molico Polpa Probiótico 360g (Morango e Ameixa) e Molico Polpa Bandeja 540g não aparecem mais no jogo, nem como opção (`DELISTADOS` em `ferramentas/build.py`). Saíram de 8 alvos (Molico 850g, Líquido Zero 1,15kg e Líquido Zero 170g, nos dois canais e nas duas regionais), sem mudar nenhuma resposta certa.
+
 Pontos para validar com a Dani:
 - grupos com regra estranha na planilha (ex.: "NINHO 170GR" com um item FIXO e outro OU no 10+ NENO; "1+1" sem quantidade no C&C NENO, tratado como 1);
 - INOVAÇÃO sem grupo foi tratada como carga fixa;

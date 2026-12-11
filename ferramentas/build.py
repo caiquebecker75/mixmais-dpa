@@ -25,6 +25,13 @@ TROCAS_CANAL={
 }
 # Fora da carga fixa (09/12/2026): a DPA confirmou que nao sao obrigatorios.
 # Bandejas de Natural e todo SKU de INOVACAO sem grupo de escolha (Molico bandeja, Mussarela Zero Lactose, Colonial).
+# Delistados (11/12/2026): nunca aparecem no jogo, nem como carga fixa nem como opcao.
+DELISTADOS={
+  "7891000334188",  # Molico Polpa Probiotico Morango 360g (bandeja)
+  "7898755200225",  # Molico Polpa Probiotico Ameixa 360g (bandeja)
+  "7898755200683",  # Molico Polpa Morango Bandeja 540g
+  "7898755200713",  # Molico Polpa Ameixa Bandeja 540g
+}
 FORA_DA_CARGA={
   "7891000378175",  # Nestle Iogurte Natural 340g (bandeja integral)
   "7898755200195",  # Nestle Natural Desnatado 320g (bandeja desnatado)
@@ -38,6 +45,7 @@ for f in FIL:
       sel=[r for r in rows if r['FILIAL']==f and r['CANAL']==c and r['PORTFÓLIO']==p and str(r['EAN'] or '').strip()]
       # remove EAN duplicado errado (manteiga 500g com EAN do requeijão)
       sel=[r for r in sel if not (str(r['EAN'])=='7891097108280' and 'Manteiga' in r['ITEM'])]
+      sel=[r for r in sel if str(r['EAN']).strip() not in DELISTADOS]
       seen=set(); s2=[]
       for r in sel:
           e=str(r['EAN']).strip()
